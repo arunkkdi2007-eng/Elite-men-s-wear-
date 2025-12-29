@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Elite Men's Fashion - Premium Clothing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #000;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+            z-index: 1500;
+            transition: all 0.3s;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-top-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.7);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        
+        .back-home-btn {
+            position: fixed;
+            top: 90px;
+            left: 30px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            z-index: 1500;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .back-home-btn:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        
+        nav {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 1.5rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+      
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=1600') center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+
+        .cta-btn {
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6);
+        }
+
+       
+       
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            margin: 5% auto;
+            padding: 3rem;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(255, 215, 0, 0.3);
+            position: relative;
+            animation: slideDown 0.5s;
+        }
+
+        .close {
+            color: #FFD700;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #FFA500;
+        }
+
+        .modal h2 {
+            color: #FFD700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ddd;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #FFD700;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #FFA500;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+       
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+       
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.4);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-info {
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .category-info h3 {
+            font-size: 2rem;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-info p {
+            color: #ddd;
+            font-size: 1.1rem;
+        }
+
+       
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 1.5rem;
+        }
+
+        .product-details h3 {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .product-details p {
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #FFD700;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .product-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+        }
+
+       
+        .offers-banner {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .offers-banner h2 {
+            color: #000;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .offers-banner p {
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+    
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 4rem;
+            border-radius: 20px;
+            margin-top: 4rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .contact-item h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item p {
+            color: #ddd;
+            font-size: 1.1rem;
+        }
+
+        .map-container {
+            margin-top: 3rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+            height: 450px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+       
+        footer {
+            background: #0a0a0a;
+            padding: 2rem;
+            text-align: center;
+            color: #888;
+            border-top: 1px solid #333;
+        }
+
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .category-grid, .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .back-home-btn {
+                top: 80px;
+                left: 15px;
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <button class="scroll-top-btn" onclick="scrollToTop()">↑</button>
+    <button class="back-home-btn" onclick="showPage('home')">← Back to Home</button>
+
+  
+    <nav>
+        <div class="nav-container">
+            <div class="logo-container">
+                <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="url(#logoGrad)"/>
+                    <text x="50" y="65" font-size="45" font-weight="bold" fill="#000" text-anchor="middle">E</text>
+                </svg>
+                <div class="logo">ELITE MEN'S WEAR</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('formal')">Formal</a></li>
+                <li><a href="#" onclick="showPage('ethnic')">Ethnic</a></li>
+                <li><a href="#" onclick="showPage('casual')">Casual</a></li>
+                <li><a href="#" onclick="showPage('offers')">Offers</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+   
+    <div id="homePage" class="page-content active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>REDEFINE YOUR STYLE</h1>
+                <p>Premium Men's Fashion for the Modern Gentleman</p>
+                <button class="cta-btn" onclick="openModal()">JOIN ELITE CLUB</button>
+            </div>
+        </section>
+
+  
+        
+        <section style="padding: 3rem 5%;">
+            <h2 class="section-title">EXPLORE CATEGORIES</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="showPage('formal')">
+                    <img src="https://images.unsplash.com/photo-1594938291221-94f18cbb5660?w=800" alt="Formal">
+                    <div class="category-info">
+                        <h3>Formal Wear</h3>
+                        <p>Click to explore collection</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="showPage('ethnic')">
+                    <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800" alt="Ethnic">
+                    <div class="category-info">
+                        <h3>Ethnic Wear</h3>
+                        <p>Click to explore collection</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="showPage('casual')">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" alt="Casual">
+                    <div class="category-info">
+                        <h3>Casual Wear</h3>
+                        <p>Click to explore collection</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    
+    <div id="formalPage" class="page-content">
+        <section style="padding-top: 3rem;">
+            <h2 class="section-title">FORMAL COLLECTION</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594938291221-94f18cbb5660?w=800" alt="Premium Suit">
+                    <div class="product-details">
+                        <h3>Premium Business Suit</h3>
+                        <p>Tailored navy blue suit with perfect fit</p>
+                        <p class="product-price">₹12,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Premium Business Suit', '12999')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800"alt="Designer Blazer">
+                    <div class="product-details">
+                        <h3>Designer Blazer</h3>
+                        <p>Elegant black blazer for special occasions</p>
+                        <p class="product-price">₹8,499</p>
+                        <button class="product-btn" onclick="openOrderModal('Designer Blazer', '8499')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800" alt="Dress Shirt">
+                    <div class="product-details">
+                        <h3>Premium Dress Shirt</h3>
+                        <p>White cotton dress shirt with slim fit</p>
+                        <p class="product-price">₹2,499</p>
+                        <button class="product-btn" onclick="openOrderModal('Premium Dress Shirt', '2499')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=800" alt="Formal Pants">
+                    <div class="product-details">
+                        <h3>Formal Trousers</h3>
+                        <p>Classic black formal pants</p>
+                        <p class="product-price">₹3,499</p>
+                        <button class="product-btn" onclick="openOrderModal('Formal Trousers', '3499')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800" alt="Tuxedo">
+                    <div class="product-details">
+                        <h3>Wedding Tuxedo</h3>
+                        <p>Premium black tuxedo with satin lapels</p>
+                        <p class="product-price">₹15,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Wedding Tuxedo', '15999')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=800" alt="Formal Coat">
+                    <div class="product-details">
+                        <h3>Winter Coat</h3>
+                        <p>Charcoal grey formal overcoat</p>
+                        <p class="product-price">₹9,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Winter Coat', '9999')">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    
+    <div id="ethnicPage" class="page-content">
+        <section style="padding-top: 3rem;">
+            <h2 class="section-title">ETHNIC COLLECTION</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800" alt="Designer Kurta">
+                    <div class="product-details">
+                        <h3>Designer Silk Kurta</h3>
+                        <p>Royal blue silk kurta with embroidery</p>
+                        <p class="product-price">₹4,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Designer Silk Kurta', '4999')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?w=800" alt="Sherwani">
+                    <div class="product-details">
+                        <h3>Royal Sherwani</h3>
+                        <p>Cream color sherwani for weddings</p>
+                        <p class="product-price">₹18,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Royal Sherwani', '18999')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=800" alt="Indo-Western">
+                    <div class="product-details">
+                        <h3>Indo-Western Jacket</h3>
+                        <p>Black fusion wear with modern design</p>
+                        <p class="product-price">₹6,499</p>
+                        <button class="product-btn" onclick="openOrderModal('Indo-Western Jacket', '6499')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800" alt="Nehru Jacket">
+                    <div class="product-details">
+                        <h3>Nehru Jacket</h3>
+                        <p>Traditional Nehru jacket in navy blue</p>
+                        <p class="product-price">₹3,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Nehru Jacket', '3999')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594938291221-94f18cbb5660?w=800" alt="Pathani Suit">
+                    <div class="product-details">
+                        <h3>Pathani Suit</h3>
+                        <p>White pathani kurta pajama set</p>
+                        <p class="product-price">₹3,499</p>
+                        <button class="product-btn" onclick="openOrderModal('Pathani Suit', '3499')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=800" alt="Bandhgala">
+                    <div class="product-details">
+                        <h3>Bandhgala Suit</h3>
+                        <p>Maroon velvet bandhgala with gold buttons</p>
+                        <p class="product-price">₹12,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Bandhgala Suit', '12999')">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+   
+    <div id="casualPage" class="page-content">
+        <section style="padding-top: 3rem;">
+            <h2 class="section-title">CASUAL COLLECTION</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" alt="T-Shirt">
+                    <div class="product-details">
+                        <h3>Premium Cotton T-Shirt</h3>
+                        <p>Comfortable black round neck t-shirt</p>
+                        <p class="product-price">₹999</p>
+                        <button class="product-btn" onclick="openOrderModal('Premium Cotton T-Shirt', '999')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=800" alt="Jeans">
+                    <div class="product-details">
+                        <h3>Designer Denim Jeans</h3>
+                        <p>Blue slim fit stretchable jeans</p>
+                        <p class="product-price">₹2,499</p>
+                        <button class="product-btn" onclick="openOrderModal('Designer Denim Jeans', '2499')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800" alt="Casual Shirt">
+                    <div class="product-details">
+                        <h3>Casual Check Shirt</h3>
+                        <p>Red & white checkered casual shirt</p>
+                        <p class="product-price">₹1,799</p>
+                        <button class="product-btn" onclick="openOrderModal('Casual Check Shirt', '1799')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800" alt="Hoodie">
+                    <div class="product-details">
+                        <h3>Premium Hoodie</h3>
+                        <p>Grey cotton hoodie with front pocket</p>
+                        <p class="product-price">₹1,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Premium Hoodie', '1999')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1606902965551-dce093cda6e7?w=800" alt="Shorts">
+                    <div class="product-details">
+                        <h3>Cargo Shorts</h3>
+                        <p>Khaki cargo shorts with multiple pockets</p>
+                        <p class="product-price">₹1,499</p>
+                        <button class="product-btn" onclick="openOrderModal('Cargo Shorts', '1499')">Order Now</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800" alt="Jacket">
+                    <div class="product-details">
+                        <h3>Bomber Jacket</h3>
+                        <p>Black bomber jacket with zipper</p>
+                        <p class="product-price">₹3,999</p>
+                        <button class="product-btn" onclick="openOrderModal('Bomber Jacket', '3999')">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    
+    <div id="offersPage" class="page-content">
+        <section style="padding-top: 3rem;">
+            <h2 class="section-title">EXCLUSIVE OFFERS</h2>
+            
+            <div class="offers-banner">
+                <h2>🔥 TODAY'S MEGA DEAL 🔥</h2>
+                <p>FLAT 60% OFF on All Formal Wear</p>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">+ Extra 10% on First Purchase</p>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=800" alt="Offer 1">
+                    <div class="category-info">
+                        <h3>Buy 2 Get 1 FREE</h3>
+                        <p>On all casual wear items</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800" alt="Offer 2">
+                    <div class="category-info">
+                        <h3>Ethnic Special</h3>
+                        <p>Upto 50% OFF on Kurtas & Sherwanis</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1492447273231-0f8fecec1e3a?w=800" alt="Offer 3">
+                    <div class="category-info">
+                        <h3>Premium Members</h3>
+                        <p>Extra 15% OFF on everything</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    
+    <div id="contactPage" class="page-content">
+        <section class="contact-section" style="margin-top: 3rem;">
+            <h2 class="section-title">GET IN TOUCH</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>📍 Visit Us</h3>
+                    <p>123 Fashion Street<br>Chennai, Tamil Nadu<br>India - 600001</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Call Us</h3>
+                    <p>+91 8438599583<br>+91 7708250583<br>Mon-Sat: 10AM - 8PM</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✉️ Email Us</h3>
+                    <p>info@elitemen.com<br>support@elitemen.com<br>We reply within 24hrs</p>
+                </div>
+                <div class="contact-item">
+                    <h3>🌐 Follow Us</h3>
+                    <p>@elitemenfashion<br>Instagram | Facebook<br>Twitter | YouTube</p>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.8862291215!2d80.06892494999999!3d13.047984999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b6863d433!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+    </div>
+
+   
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Join Elite Men's Club</h2>
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Create password">
+                </div>
+                <button type="submit" class="cta-btn" style="width: 100%;">REGISTER NOW</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2>Place Your Order</h2>
+            <form onsubmit="handleOrderSubmit(event)">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="text" id="productPrice" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Select Size</label>
+                    <select required>
+                        <option value="">Choose Size</option>
+                        <option value="S">S - Small</option>
+                        <option value="M">M - Medium</option>
+                        <option value="L">L - Large</option>
+                        <option value="XL">XL - Extra Large</option>
+                        <option value="XXL">XXL - Double XL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <input type="text" required placeholder="Enter complete address">
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" required placeholder="Enter city">
+                </div>
+                <div class="form-group">
+                    <label>Pincode</label>
+                    <input type="text" required placeholder="Enter pincode">
+                </div>
+                <button type="submit" class="cta-btn" style="width: 100%;">CONFIRM ORDER</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Elite Men's Fashion. All Rights Reserved. | Premium Quality | Authentic Brands</p>
+    </footer>
+
+    <script>
+       
+        window.onscroll = function() {
+            const scrollBtn = document.querySelector('.scroll-top-btn');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollBtn.style.display = 'flex';
+            } else {
+                scrollBtn.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageName + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            const backBtn = document.querySelector('.back-home-btn');
+            if (pageName === 'home') {
+                backBtn.style.display = 'none';
+            } else {
+                backBtn.style.display = 'block';
+            }
+        }
+
+     
+        function openModal() {
+            document.getElementById('registrationModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('registrationModal').style.display = 'none';
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Congratulations! Registration Successful! Welcome to Elite Men\'s Club!');
+            closeModal();
+        }
+
+       
+        let currentProduct = '';
+        let currentPrice = '';
+
+        function openOrderModal(productName, price) {
+            currentProduct = productName;
+            currentPrice = price;
+            document.getElementById('productName').value = productName;
+            document.getElementById('productPrice').value = '₹' + price;
+            document.getElementById('orderModal').style.display = 'block';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            alert('Order Confirmed! 🎉\n\nProduct: ' + currentProduct + '\nPrice: ₹' + currentPrice + '\n\nYour order will be delivered within 5-7 business days. Thank you for shopping with Elite Men\'s Fashion!');
+            closeOrderModal();
+        }
+
+        window.onclick = function(event) {
+            const regModal = document.getElementById('registrationModal');
+            const orderModal = document.getElementById('orderModal');
+            if (event.target == regModal) {
+                closeModal();
+            }
+            if (event.target == orderModal) {
+                closeOrderModal();
+            }
+        }
+
+       
+        document.querySelector('.back-home-btn').style.display = 'none';
+    </script>
+</body>
+</html>
